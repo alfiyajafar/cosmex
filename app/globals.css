@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f5ef;
+  --foreground: #171512;
+
+  --cream: #f8f5ef;
+  --cream-dark: #eee8dc;
+
+  --charcoal: #171512;
+  --charcoal-light: #302d28;
+
+  --gold: #a8864a;
+  --gold-light: #c7aa72;
+
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+/* ================================
+   COSMEX Hero Carousel Animations
+================================ */
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.03);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroContent {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-fade {
+  animation: heroFade 0.9s ease-out;
+}
+
+.animate-hero-zoom {
+  animation: heroZoom 6s ease-out forwards;
+}
+
+.animate-hero-content {
+  animation: heroContent 0.8s ease-out;
+}
+/* COSMEX horizontal category collection */
+
+.category-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.category-scroll::-webkit-scrollbar {
+  display: none;
+}
