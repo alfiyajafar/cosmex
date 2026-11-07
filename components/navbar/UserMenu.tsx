@@ -16,8 +16,9 @@ export default function UserMenu() {
         border-[#171512]
         text-[#171512]
         transition
-        hover:bg-[#171512]
-        hover:text-white
+        hover:bg-[#e8dfd1]
+        hover:border-[#b58a3c]
+        hover:text-[#171512]
       "
     >
       {/* User icon */}

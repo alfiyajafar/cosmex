@@ -41,10 +41,10 @@ export default function ConsultationSection() {
             <div className="mt-10">
               <button
                 onClick={() => setIsOpen(true)}
-                className="group inline-flex items-center gap-3 border-b border-[#b48b4e] pb-3 text-sm uppercase tracking-[0.2em] text-[#171512] transition-all duration-300 hover:gap-5"
+                className="group inline-flex items-center gap-3 border-b border-[#b58a3c] pb-2 text-sm uppercase tracking-[0.2em] text-[#171512] transition hover:text-[#b58a3c]"
               >
                 Request Consultation
-                <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">
+                <span className="transition-transform duration-300 group-hover:translate-x-2">
                   →
                 </span>
               </button>
