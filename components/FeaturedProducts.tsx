@@ -7,27 +7,28 @@ import { useEffect, useState } from "react";
 const products = [
   {
     id: 1,
-    name: "Luxury Hair Care",
-    category: "Hair Care",
-    description:
-      "Discover nourishing hair care essentials selected for healthier, smoother and beautifully cared-for hair.",
-    image: "/products/product-new-4.jpg",
-  },
-  {
-    id: 2,
     name: "Everyday Beauty Essentials",
     category: "Health & Beauty",
     description:
       "A thoughtfully selected collection of beauty essentials designed to complement your everyday routine.",
-    image: "/products/product-new-8.jpg",
+    image: "/products/product-1.png",
+    
+  },
+  {
+    id: 2,
+    name: "Luxury Fragrances",
+    category: "Fragrance",
+    description:
+      "Discover captivating fragrances crafted to leave a lasting impression. Explore our curated selection of premium perfumes, blending elegance, sophistication and distinctive scents for every occasion.",
+    image: "/products/product-2.png",
   },
   {
     id: 3,
-    name: "Premium Personal Care",
+    name: "Personal Care",
     category: "Personal Care",
     description:
       "Elevate your daily routine with quality personal care products selected by COSMEX General Trading.",
-    image: "/products/product-new-6.jpg",
+    image: "/products/product-12.png",
   },
 ];
 
