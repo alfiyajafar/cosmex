@@ -158,7 +158,7 @@ export default function AdminProductsPage() {
       !Number.isFinite(price) ||
       price < 0
     ) {
-      setError("Enter a valid non-negative price.");
+      setError("Enter a valid non-negative price in AED.");
       return;
     }
 
@@ -204,7 +204,8 @@ export default function AdminProductsPage() {
       let imageUrl = existingImage;
 
       if (image) {
-        const extension = image.name.split(".").pop()?.toLowerCase() || "jpg";
+        const extension =
+          image.name.split(".").pop()?.toLowerCase() || "jpg";
         const path = `${userData.user.id}/${crypto.randomUUID()}.${extension}`;
 
         const { data: upload, error: uploadError } = await supabase.storage
@@ -382,7 +383,7 @@ export default function AdminProductsPage() {
             </label>
 
             <label className="text-sm text-gray-700">
-              Price *
+              Price (AED) *
               <input
                 required
                 type="number"
@@ -393,7 +394,7 @@ export default function AdminProductsPage() {
                 className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3"
               />
               <span className="mt-1 block text-xs text-gray-500">
-                Enter the price in your chosen business currency.
+                All product prices are entered in AED (د.إ).
               </span>
             </label>
 
@@ -548,8 +549,11 @@ export default function AdminProductsPage() {
                       {product.slug}
                     </p>
                     <p className="mt-2 text-sm text-gray-600">
-                      Price: {product.price ?? "Not set"} · Stock:{" "}
-                      {product.stock}
+                      Price:{" "}
+                      {product.price !== null
+                        ? `AED ${Number(product.price).toFixed(2)}`
+                        : "Not set"}{" "}
+                      · Stock: {product.stock}
                     </p>
                     <span
                       className={`mt-2 inline-block rounded-full px-3 py-1 text-xs ${
