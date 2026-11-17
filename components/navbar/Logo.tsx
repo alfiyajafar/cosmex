@@ -10,7 +10,7 @@ export default function Logo() {
       className="flex min-w-0 shrink items-center gap-2 leading-none sm:gap-3"
     >
       <Image
-        src="/images/cosmex-logo.jpeg"
+        src="/images/cosmex-logo.png"
         alt="COSMEX Logo"
         width={65}
         height={65}
