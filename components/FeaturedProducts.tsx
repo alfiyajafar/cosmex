@@ -11,7 +11,7 @@ const products = [
     category: "Health & Beauty",
     description:
       "A thoughtfully selected collection of beauty essentials designed to complement your everyday routine.",
-    image: "/products/product-1.png",
+    image: "/products/product-1.jpg",
     
   },
   {
@@ -20,7 +20,7 @@ const products = [
     category: "Fragrance",
     description:
       "Discover captivating fragrances crafted to leave a lasting impression. Explore our curated selection of premium perfumes, blending elegance, sophistication and distinctive scents for every occasion.",
-    image: "/products/product-2.png",
+    image: "/products/product-2.jpg",
   },
   {
     id: 3,
@@ -28,7 +28,7 @@ const products = [
     category: "Personal Care",
     description:
       "Elevate your daily routine with quality personal care products selected by COSMEX General Trading.",
-    image: "/products/product-12.png",
+    image: "/products/product-12.jpg",
   },
 ];
 
