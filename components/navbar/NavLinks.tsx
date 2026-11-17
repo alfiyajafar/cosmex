@@ -1,22 +1,11 @@
+
 import Link from "next/link";
 
 const links = [
-  {
-    title: "About",
-    href: "/about",
-  },
-  {
-    title: "Products",
-    href: "/products",
-  },
-  {
-    title: "Consultation",
-    href: "/#consultation",
-  },
-  {
-    title: "Contact",
-    href: "/#contact",
-  },
+  { title: "About", href: "/about" },
+  { title: "Products", href: "/products" },
+  { title: "Consultation", href: "/#consultation" },
+  { title: "Contact", href: "/#contact" },
 ];
 
 export default function NavLinks() {
@@ -28,7 +17,8 @@ export default function NavLinks() {
           href={link.href}
           className="
             relative
-            text-[15px]
+            whitespace-nowrap
+            text-[15.5px]
             text-[#171512]
             transition
             after:absolute
