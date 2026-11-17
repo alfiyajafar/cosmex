@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/navbar/navbar";
 import Footer from "@/components/Footer";
 import { createClient } from "@/lib/supabase/client";
@@ -136,9 +137,10 @@ export default function CategoryPage() {
               ) : (
                 <div className="grid grid-cols-2 items-start gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
                   {products.map((product) => (
-                    <article
+                    <Link
                       key={product.id}
-                      className="group w-full max-w-[280px]"
+                      href={`/product/${product.slug}`}
+                      className="group block w-full max-w-[280px]"
                     >
                       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#eee8dc]">
                         {product.image_url ? (
@@ -173,13 +175,11 @@ export default function CategoryPage() {
                           </p>
                         )}
 
-                        <p className="mt-3 text-sm font-medium text-[#98702f]">
-                          {product.price !== null
-                             ? `AED ${Number(product.price).toFixed(2)}`
-                            : "Price unavailable"}
+                        <p className="mt-3 text-xs uppercase tracking-wider text-[#98702f]">
+                          View product →
                         </p>
                       </div>
-                    </article>
+                    </Link>
                   ))}
                 </div>
               )}
