@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
@@ -96,7 +97,6 @@ export default function AdminProductsPage() {
 
   useEffect(() => {
     void loadData();
-    // Initial load only; subsequent refreshes are explicit.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -208,13 +208,13 @@ export default function AdminProductsPage() {
         const path = `${userData.user.id}/${crypto.randomUUID()}.${extension}`;
 
         const { data: upload, error: uploadError } = await supabase.storage
-          .from("product-images")
+          .from("product-image")
           .upload(path, image, { upsert: false });
 
         if (uploadError) throw uploadError;
 
         const { data: publicUrl } = supabase.storage
-          .from("product-images")
+          .from("product-image")
           .getPublicUrl(upload.path);
 
         imageUrl = publicUrl.publicUrl;
