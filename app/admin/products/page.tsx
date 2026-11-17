@@ -436,11 +436,12 @@ export default function AdminProductsPage() {
               <input
                 type="file"
                 accept="image/*"
+                aria-label="Choose product image from this device"
                 onChange={(e) => setImage(e.target.files?.[0] ?? null)}
-                className="mt-2 block w-full text-sm"
+                className="mt-2 block w-full cursor-pointer text-sm text-gray-700 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#171512] file:px-4 file:py-2.5 file:text-sm file:text-white hover:file:bg-[#302d28]"
               />
               <span className="mt-1 block text-xs text-gray-500">
-                Optional. Maximum 5 MB.
+                Choose an image from your device. Optional; maximum 5 MB.
               </span>
             </label>
           </div>
