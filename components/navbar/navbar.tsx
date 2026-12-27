@@ -7,6 +7,7 @@ import { Search, X } from "lucide-react";
 import Logo from "./Logo";
 import SearchBar from "./SearchBar";
 import NavLinks from "./NavLinks";
+import UserMenu from "./UserMenu";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -28,28 +29,20 @@ export default function Navbar() {
           : "bg-[#f8f5ef]"
       }`}
     >
-      {/* Main Navbar */}
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-5 sm:py-4 lg:grid lg:grid-cols-[220px_minmax(0,1fr)_260px] lg:gap-7 lg:px-8">
-
-        {/* Logo */}
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-5 sm:py-4 lg:grid lg:grid-cols-[220px_minmax(0,1fr)_300px] lg:gap-7 lg:px-8">
         <div className="min-w-0">
           <Logo />
         </div>
 
-        {/* Desktop Navigation */}
         <nav className="hidden items-center justify-end gap-10 whitespace-nowrap lg:flex xl:gap-7">
           <NavLinks />
         </nav>
 
-        {/* Right Side */}
         <div className="flex shrink-0 items-center justify-end gap-1 sm:gap-2">
-
-          {/* Desktop Search */}
           <div className="hidden min-w-0 lg:block">
             <SearchBar className="w-[240px] xl:w-[260px]" />
           </div>
 
-          {/* Mobile Search Toggle */}
           <button
             type="button"
             aria-label={mobileSearchOpen ? "Close search" : "Open search"}
@@ -64,7 +57,8 @@ export default function Navbar() {
             )}
           </button>
 
-          {/* Mobile Hamburger */}
+          <UserMenu />
+
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -94,14 +88,12 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Search Expansion */}
       {mobileSearchOpen && (
         <div className="border-t border-black/10 bg-[#f8f5ef] px-4 py-3 sm:px-5 lg:hidden">
           <SearchBar />
         </div>
       )}
 
-      {/* Mobile Navigation */}
       {menuOpen && (
         <div className="border-t border-black/10 bg-[#f8f5ef] lg:hidden">
           <nav

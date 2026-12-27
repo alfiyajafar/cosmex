@@ -4,31 +4,26 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
-type Method = "email" | "phone";
-
 export default function LoginPage() {
-  const [method, setMethod] = useState<Method>("email");
   const [value, setValue] = useState("");
   const [code, setCode] = useState("");
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [userEmail, setUserEmail] = useState<string | null>(null);
-  const [userPhone, setUserPhone] = useState<string | null>(null);
 
   const supabase = createClient();
 
   useEffect(() => {
     let mounted = true;
 
-    const loadUser = async () => {
+    async function loadUser() {
       const { data } = await supabase.auth.getUser();
 
       if (mounted) {
         setUserEmail(data.user?.email ?? null);
-        setUserPhone(data.user?.phone ?? null);
       }
-    };
+    }
 
     void loadUser();
 
@@ -37,7 +32,6 @@ export default function LoginPage() {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       if (mounted) {
         setUserEmail(session?.user.email ?? null);
-        setUserPhone(session?.user.phone ?? null);
       }
     });
 
@@ -51,11 +45,7 @@ export default function LoginPage() {
     const input = value.trim();
 
     if (!input) {
-      setMessage(
-        method === "email"
-          ? "Please enter your email address."
-          : "Please enter your phone number with country code."
-      );
+      setMessage("Please enter your email address.");
       return;
     }
 
@@ -63,42 +53,31 @@ export default function LoginPage() {
     setMessage("");
 
     try {
-      if (method === "email") {
-        const { error } = await supabase.auth.signInWithOtp({
-          email: input,
-          options: {
-            shouldCreateUser: true,
-            emailRedirectTo: `${window.location.origin}/auth/callback`,
-          },
-        });
+      const { error } = await supabase.auth.signInWithOtp({
+        email: input,
+        options: {
+          shouldCreateUser: true,
+        },
+      });
 
-        if (error) throw error;
+      if (error) throw error;
 
-        setSent(true);
-        setMessage("Check your email and click the sign-in link to continue.");
-      } else {
-        const { error } = await supabase.auth.signInWithOtp({
-          phone: input,
-          options: { shouldCreateUser: true },
-        });
-
-        if (error) throw error;
-
-        setSent(true);
-        setMessage("OTP sent. Enter the 6-digit code from your SMS.");
-      }
+      setSent(true);
+      setMessage("A 6-digit verification code has been sent to your email.");
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : "Unable to send verification."
+        error instanceof Error
+          ? error.message
+          : "Unable to send verification code."
       );
     } finally {
       setLoading(false);
     }
   }
 
-  async function verifyPhone() {
+  async function verifyCode() {
     if (!/^\d{6}$/.test(code.trim())) {
-      setMessage("Enter the 6-digit OTP.");
+      setMessage("Please enter the 6-digit verification code.");
       return;
     }
 
@@ -107,18 +86,19 @@ export default function LoginPage() {
 
     try {
       const { error } = await supabase.auth.verifyOtp({
-        phone: value.trim(),
+        email: value.trim(),
         token: code.trim(),
-        type: "sms",
+        type: "email",
       });
 
       if (error) throw error;
 
-      setMessage("Phone verified successfully.");
       window.location.href = "/";
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : "OTP verification failed."
+        error instanceof Error
+          ? error.message
+          : "Verification failed. Please check the code."
       );
     } finally {
       setLoading(false);
@@ -127,13 +107,13 @@ export default function LoginPage() {
 
   async function signOut() {
     setLoading(true);
+
     const { error } = await supabase.auth.signOut();
 
     if (error) {
       setMessage(error.message);
     } else {
       setUserEmail(null);
-      setUserPhone(null);
       setValue("");
       setCode("");
       setSent(false);
@@ -143,18 +123,20 @@ export default function LoginPage() {
     setLoading(false);
   }
 
-  if (userEmail || userPhone) {
+  if (userEmail) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#f8f6f2] px-5 py-10">
         <section className="w-full max-w-md rounded-3xl border border-[#e8dfd1] bg-white p-8 text-center shadow-sm">
           <p className="text-xs uppercase tracking-[0.35em] text-[#b58a3c]">
             COSMEX
           </p>
+
           <h1 className="mt-5 text-3xl font-light text-[#171512]">
             You&apos;re signed in
           </h1>
+
           <p className="mt-4 break-all text-sm text-gray-500">
-            {userEmail ?? userPhone}
+            {userEmail}
           </p>
 
           <a
@@ -194,80 +176,44 @@ export default function LoginPage() {
         </a>
 
         <h1 className="mt-7 text-3xl font-light text-[#171512]">
-          Welcome back
+          Sign in
         </h1>
+
         <p className="mt-2 text-sm leading-6 text-gray-500">
-          Sign in to your COSMEX account.
+          Sign in to your COSMEX account using your email address.
         </p>
 
-        <div className="mt-7 grid grid-cols-2 rounded-full bg-[#f5f2ec] p-1">
-          <button
-            type="button"
-            onClick={() => {
-              setMethod("email");
-              setSent(false);
-              setCode("");
-              setMessage("");
-            }}
-            className={`rounded-full px-4 py-3 text-sm transition ${
-              method === "email"
-                ? "bg-white text-[#171512] shadow-sm"
-                : "text-gray-500"
-            }`}
-          >
-            Email
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMethod("phone");
-              setSent(false);
-              setCode("");
-              setMessage("");
-            }}
-            className={`rounded-full px-4 py-3 text-sm transition ${
-              method === "phone"
-                ? "bg-white text-[#171512] shadow-sm"
-                : "text-gray-500"
-            }`}
-          >
-            Phone
-          </button>
-        </div>
-
         <form
-          className="mt-6 space-y-4"
+          className="mt-7 space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
-            if (method === "phone" && sent) {
-              void verifyPhone();
+
+            if (sent) {
+              void verifyCode();
             } else {
               void sendCode();
             }
           }}
         >
           <label className="block text-sm text-[#171512]">
-            {method === "email" ? "Email address" : "Phone number"}
+            Email address
+
             <input
-              type={method === "email" ? "email" : "tel"}
+              type="email"
               required
-              autoComplete={method === "email" ? "email" : "tel"}
+              autoComplete="email"
               value={value}
               onChange={(event) => setValue(event.target.value)}
-              placeholder={
-                method === "email"
-                  ? "you@example.com"
-                  : "Include country code, e.g. +91..."
-              }
+              placeholder="you@example.com"
               disabled={sent}
-              className="mt-2 w-full rounded-xl border border-[#e8dfd1] px-4 py-3 outline-none transition focus:border-[#b58a3c] disabled:bg-gray-50"
+              className="mt-2 w-full rounded-xl border border-[#e8dfd1] bg-white px-4 py-3 text-[#171512] outline-none transition focus:border-[#b58a3c] disabled:bg-gray-50"
             />
           </label>
 
-          {method === "phone" && sent && (
+          {sent && (
             <label className="block text-sm text-[#171512]">
-              6-digit OTP
+              6-digit verification code
+
               <input
                 type="text"
                 inputMode="numeric"
@@ -280,7 +226,7 @@ export default function LoginPage() {
                   setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
                 }
                 placeholder="Enter OTP"
-                className="mt-2 w-full rounded-xl border border-[#e8dfd1] px-4 py-3 tracking-[0.3em] outline-none focus:border-[#b58a3c]"
+                className="mt-2 w-full rounded-xl border border-[#e8dfd1] bg-white px-4 py-3 tracking-[0.3em] text-[#171512] outline-none focus:border-[#b58a3c]"
               />
             </label>
           )}
@@ -288,15 +234,13 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-[#171512] px-5 py-3.5 text-sm text-white transition hover:bg-[#403a31] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-full bg-[#403d35] px-5 py-3.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#171512] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading
               ? "Please wait..."
-              : method === "email"
-                ? "Send sign-in link"
-                : sent
-                  ? "Verify OTP"
-                  : "Send OTP"}
+              : sent
+                ? "Verify OTP"
+                : "Send OTP"}
           </button>
         </form>
 
@@ -310,12 +254,15 @@ export default function LoginPage() {
             }}
             className="mt-4 text-sm text-gray-500 underline"
           >
-            Use a different {method === "email" ? "email" : "phone number"}
+            Use a different email
           </button>
         )}
 
         {message && (
-          <p role="status" className="mt-5 break-words text-sm leading-6 text-gray-600">
+          <p
+            role="status"
+            className="mt-5 break-words text-sm leading-6 text-gray-600"
+          >
             {message}
           </p>
         )}
